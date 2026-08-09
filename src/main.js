@@ -32,7 +32,7 @@ function onSearch(event) {
 
   getImagesByQuery(searchQuery)
     .then(data => {
-      if (data.hits.length === 0) {
+      if (!data.hits || data.hits.length === 0) {
         iziToast.error({
           message:
             'Sorry, there are no images matching your search query. Please try again!',
@@ -41,7 +41,7 @@ function onSearch(event) {
         return;
       }
 
-      createGallery(data.hits);
+      createGallery(data);
     })
     .catch(error => {
       iziToast.error({

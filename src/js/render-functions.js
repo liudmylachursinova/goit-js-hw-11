@@ -9,7 +9,9 @@ const lightbox = new SimpleLightbox('.gallery a', {
 const galleryContainer = document.querySelector('.gallery');
 const loader = document.querySelector('.loader');
 
-export function createGallery(images) {
+export function createGallery(data) {
+  const images = data.hits;
+
   const markup = images
     .map(
       ({
